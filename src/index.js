@@ -18,3 +18,10 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
 $("#selectedButtons").hide();
 showTrackData(trackData, map);
 showStationData(stationData, map);
+
+$("#calculate").click(() => {
+    const from = $("#fromInput").val();
+    const to = $("#toInput").val();
+
+    if (from === to) {return alert("Distance: 0km");}
+});
