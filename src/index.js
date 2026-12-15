@@ -23,6 +23,14 @@ const geojsonMarkerOptions = {
 
 new GeoJSON(stationData, {
 	pointToLayer(feature, latlng) {
-		return new CircleMarker({lat: feature.properties.latitude, lon: feature.properties.longitude}, geojsonMarkerOptions);
+		return new CircleMarker(latlng, geojsonMarkerOptions);
 	}
+}).addTo(map);
+
+import trackData from "/public/data/trace.geojson" with { type: 'json' }
+
+console.log(trackData);
+
+new GeoJSON(trackData.features[0], {
+    style: { color: '#000', opacity: 0.25, weight: 10, lineCap: 'round', lineJoin: 'round' }
 }).addTo(map);
