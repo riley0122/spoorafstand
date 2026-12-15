@@ -1,7 +1,7 @@
 import "leaflet/dist/leaflet.css";
 
 import L from "leaflet";
-// import { $ } from jQuery;
+import { $ } from "jQuery";
 
 import stationData from "/public/data/stations.geojson" with { type: 'json' }
 import trackData from "/public/data/trace.geojson" with { type: 'json' }
@@ -15,5 +15,6 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   minZoom: 7
 }).addTo(map);
 
+$("#selectedButtons").hide();
 showTrackData(trackData, map);
 showStationData(stationData, map);

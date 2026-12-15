@@ -1,4 +1,5 @@
 import { GeoJSON, CircleMarker } from "leaflet";
+import { $ } from "jQuery";
 
 export function showStationData(stationData, map) {
     const geojsonMarkerOptions = {
@@ -12,7 +13,12 @@ export function showStationData(stationData, map) {
 
     new GeoJSON(stationData, {
         pointToLayer(feature, latlng) {
-            return new CircleMarker(latlng, geojsonMarkerOptions);
+            let marker = new CircleMarker(latlng, geojsonMarkerOptions);
+            marker.addEventListener("click", () => {
+                $("#selectedButtons").show();
+                $("#selectedName").text(`Station ${feature.properties.naam}`);
+            });
+            return marker;
         }
     }).addTo(map);
 }
