@@ -1,0 +1,21 @@
+{
+  "name": "spoorafstand",
+  "version": "1.0.0",
+  "main": "./src/index.js",
+  "type": "module",
+  "scripts": {
+    "bundle": "webpack",
+    "serve": "webpack serve --mode production",
+    "dev": "webpack-dev-server --open --mode development"
+  },
+  "author": "Riley0122",
+  "license": "MPL-2.0",
+  "description": "",
+  "devDependencies": {
+    "html-webpack-plugin": "^5.6.8",
+    "nodemon": "^3.1.14",
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.3",
+    "webpack-dev-server": "^6.3.0"
+  }
+}
