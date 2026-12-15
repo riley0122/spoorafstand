@@ -1,7 +1,7 @@
 import "leaflet/dist/leaflet.css";
 
 import L from "leaflet";
-import { $ } from "jQuery";
+import { $ } from "jquery";
 
 import stationData from "/public/data/stations.geojson" with { type: 'json' }
 import trackData from "/public/data/trace.geojson" with { type: 'json' }

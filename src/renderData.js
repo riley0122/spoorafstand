@@ -1,5 +1,5 @@
 import { GeoJSON, CircleMarker } from "leaflet";
-import { $ } from "jQuery";
+import { $ } from "jquery";
 
 export function showStationData(stationData, map) {
     const geojsonMarkerOptions = {
