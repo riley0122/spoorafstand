@@ -15,8 +15,19 @@ export function showStationData(stationData, map) {
         pointToLayer(feature, latlng) {
             let marker = new CircleMarker(latlng, geojsonMarkerOptions);
             marker.addEventListener("click", () => {
+                const naam = feature.properties.naam;
                 $("#selectedButtons").show();
-                $("#selectedName").text(`Station ${feature.properties.naam}`);
+                $("#selectedName").text(`Station ${naam}`);
+
+                $("#SetFrom").off("click");
+                $("#SetFrom").click(() => {
+                    $("#fromInput").val(naam);
+                });
+
+                $("#SetTo").off("click");
+                $("#SetTo").click(() => {
+                    $("#toInput").val(naam);
+                })
             });
             return marker;
         }
