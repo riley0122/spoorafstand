@@ -31,6 +31,6 @@ import trackData from "/public/data/trace.geojson" with { type: 'json' }
 
 console.log(trackData);
 
-new GeoJSON(trackData.features[0], {
+new GeoJSON(trackData.features, {
     style: { color: '#000', opacity: 0.25, weight: 10, lineCap: 'round', lineJoin: 'round' }
 }).addTo(map);
